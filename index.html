@@ -1,73 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><title>OT Case Log</title>
-<meta name="claude:search" content="An operation theatre case log. Add cases with date, department, procedure and nursing staff, see monthly counts by department and by nurse, and back up or restore the data.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#140f4b"><link rel="icon" href="icon-192.png"><title>OT Case Log</title>
+<meta name="claude:search" content="Operating theatre case log for a nursing team. Record assisted procedures, search them, and see monthly department and staff totals.">
 <style>
-:root{--bg:#f4f7f7;--card:#fff;--ink:#132a2c;--mute:#5d7476;--line:#dbe5e5;--acc:#0b7a75;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1718;--card:#172324;--ink:#e6f0f0;--mute:#93abac;--line:#29393b;--acc:#4cc3bb;--on:#06201e;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e1718;--card:#172324;--ink:#e6f0f0;--mute:#93abac;--line:#29393b;--acc:#4cc3bb;--on:#06201e;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:16px}h1{font-size:22px;margin:0 0 12px}h2{font-size:15px;margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}
-button{cursor:pointer}.pri{background:var(--acc);color:var(--on);border:0;font-weight:600}
-.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}
-.on{background:var(--acc);color:var(--on)}small{color:var(--mute)}
-.bar{height:6px;background:var(--acc);border-radius:3px;margin:3px 0 9px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{width:auto;padding:6px 10px}
-.log{display:flex;justify-content:space-between;gap:8px;align-items:center}.log button{width:auto}
-@media print{#tabs,button,input,.chips{display:none!important}}</style></head><body><main>
-<h1><img src="icon-192.png" alt="" width="34" height="34" style="border-radius:8px;vertical-align:middle"> OT Case Log</h1><div class="row" id="tabs"></div>
-<div class="row"><select id="month" aria-label="Month"></select></div><div id="view"></div></main>
-<script type="application/json" id="seed">{"app":"OT_Case_Log","staff":[],"logs":[]}</script>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#120f3d;--mute:#5d6183;--line:#dde1f0;--blue:#1f36d6;--head:#140f4b;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0b1f;--card:#171533;--ink:#eef0ff;--mute:#a7abd0;--line:#2d2a55;--blue:#5468ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c0b1f;--card:#171533;--ink:#eef0ff;--mute:#a7abd0;--line:#2d2a55;--blue:#5468ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:80px}
+header{background:var(--head);color:var(--on);padding:18px 16px}header div{display:flex;gap:12px;align-items:center;max-width:620px;margin:auto}h1{font-size:20px;margin:0;font-weight:600}header small{display:block;opacity:.8}
+main{max-width:620px;margin:auto;padding:14px}h2{font-size:17px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 11px}input,select{width:100%}button{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button[aria-pressed=true],.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>input,.row>select{flex:1;min-width:130px;width:auto}
+.big{font-size:44px;font-weight:300;line-height:1}.mute{color:var(--mute);font-size:13px}
+.bar{height:6px;background:var(--blue);margin:3px 0 9px;min-width:2px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;border:0;border-top:3px solid transparent;border-radius:0;padding:13px 2px}nav button[aria-current=page]{border-top-color:var(--blue);color:var(--blue);font-weight:600}
+#msg{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--head);color:#fff;padding:8px 16px;border-radius:6px}#msg:empty{display:none}
+</style></head><body>
+<header><div><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#1f36d6"/><path d="M6 23h8l4-11 6 20 4-9h8" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><span><h1>OT Case Log</h1><small>Nursing assistance tracker</small></span></div></header>
+<main id="m"></main><nav id="n"></nav><div id="msg" role="status"></div>
+<script type="application/json" id="seed">{"staff":[],"logs":[]}</script>
 <script>
-const $=s=>document.querySelector(s),KEY='otlog',D={ophthal:'Ophthalmology',minor:'Minor OT',obg:'OBG',ortho:'Orthopaedics',gensurg:'General Surgery',ent:'ENT',omfs:'OMFS'};
-let data=JSON.parse($('#seed').textContent),tab='Summary',month='',q='',edit=null,dl={save:async({filename,data:t})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=filename;a.click()}},who=null;
-try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
-const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return 1}catch(e){$('h1').textContent='OT Case Log (not saving: export a backup)'}};
-const dept=k=>D[k]||k,name=i=>(data.staff.find(s=>s.id===i)||{name:i}).name;
-const today=()=>new Date().toLocaleDateString('en-CA');
-const inMonth=()=>data.logs.filter(l=>!month||l.date.startsWith(month));
-function bars(title,pairs){const m=Math.max(1,...pairs.map(p=>p[1]));return `<div class="card"><h2>${title}</h2>`+(pairs.sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div>${E(k)} <small>${n}</small></div><div class="bar" style="width:${n/m*100}%"></div>`).join('')||'<small>No cases</small>')+'</div>'}
-const count=a=>Object.entries(a.reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{}));
-function months(){const m=[...new Set([today().slice(0,7),...data.logs.map(l=>l.date.slice(0,7))])].sort().reverse();if(month&&!m.includes(month))month='';$('#month').innerHTML='<option value="">All months</option>'+m.map(x=>`<option ${x===month?'selected':''}>${x}</option>`).join('')}
-function list(){const a=inMonth().filter(l=>(l.note+' '+dept(l.deptId)+' '+l.staffIds.map(name).join(' ')+' '+l.date).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date));
-$('#list').innerHTML=`<p><small>${a.length} cases${a.length>100?', showing latest 100':''}</small></p>`+a.slice(0,100).map(l=>`<div class="card log"><div><b>${E(l.note||'No procedure')}</b><br><small>${E(l.date)} · ${E(dept(l.deptId))}<br>${E(l.staffIds.map(name).join(', '))}</small></div><button data-edit="${E(l.id)}">Edit</button></div>`).join('')}
-function form(){const l=edit||{date:today(),deptId:'ophthal',note:'',staffIds:[]},ks=[...new Set([...Object.keys(D),...data.logs.map(x=>x.deptId)])];
-$('#view').innerHTML=`<form class="card" id="f"><div class="row"><input type="date" name="date" required value="${E(l.date)}"><select name="dept">${ks.map(k=>`<option value="${E(k)}" ${k===l.deptId?'selected':''}>${E(dept(k))}</option>`).join('')}</select></div>
-<div class="row"><input name="note" list="procs" placeholder="Procedure" required value="${E(l.note)}"></div><datalist id="procs">${[...new Set(data.logs.map(x=>x.note))].map(n=>`<option value="${E(n)}">`).join('')}</datalist>
-<h2>Staff</h2><div class="chips">${data.staff.filter(s=>!s.off||l.staffIds.includes(s.id)).map(s=>`<button type="button" data-s="${E(s.id)}" class="${l.staffIds.includes(s.id)?'on':''}">${E(s.name)}</button>`).join('')}</div>
-<p id="msg" role="status"></p><button class="pri">Save case</button>${edit?'<p><button type="button" id="del">Delete case</button></p>':''}</form>`}
-function render(){$('#tabs').innerHTML=['Summary','Cases','Add','Data'].map(t=>`<button data-t="${t}" class="${t===tab?'on':''}">${t}</button>`).join('');months();const a=inMonth(),v=$('#view');
-if(tab==='Summary')v.innerHTML=`<div class="card"><h2 style="font-size:30px;margin:0">${a.length}</h2><small>cases</small></div>`+bars('By department',count(a.map(l=>dept(l.deptId))))+bars('By staff',count(a.flatMap(l=>l.staffIds.map(name))))+bars('Top procedures',count(a.map(l=>l.note)).sort((a,b)=>b[1]-a[1]).slice(0,8));
-else if(tab==='Cases'){v.innerHTML=`<input id="q" placeholder="Search procedure, staff, date" value="${E(q)}"><div id="list"></div>`;list()}
-else if(tab==='Add')form();
-else v.innerHTML=`<div class="card"><p><small>Changes are saved only in this browser. Export a backup regularly.</small></p>${dl?'<p><button class="pri" id="exp">Export backup</button></p><p><button id="csv">Export CSV report (month selected above)</button></p>':''}<p>Restore from backup (replaces all data)<input type="file" id="imp" accept=".json"></p><h2>Add staff</h2><div class="row"><input id="sn" placeholder="Name"><button id="as">Add</button></div><p id="msg" role="status"></p></div><div class="card"><h2>Staff (tap for report)</h2><div class="chips">${data.staff.filter(s=>!s.off).map(s=>`<button data-who="${E(s.id)}">${E(s.name)} · ${inMonth().filter(l=>l.staffIds.includes(s.id)).length}</button>`).join('')}</div></div><div id="rep"></div><p><button id="print">Print or save as PDF</button></p><button id="reset">Delete all cases</button>`;if(tab==='Data'&&who)report()}
-function report(){const s=data.staff.find(x=>x.id===who),all=data.logs.filter(l=>l.staffIds.includes(who)),a=inMonth().filter(l=>l.staffIds.includes(who));
-$('#rep').innerHTML=`<div class="card"><h2>${E(s.name)}: ${a.length} cases</h2><div class="row"><input id="rn" aria-label="New name" value="${E(s.name)}"><button id="ren">Rename</button></div><button id="rm">Remove from staff</button></div>`+bars('By month',count(all.map(l=>l.date.slice(0,7))))+bars('By department',count(a.map(l=>dept(l.deptId))))+`<div class="card"><h2>Cases assisted</h2>${[...a].sort((x,y)=>y.date.localeCompare(x.date)).map(l=>`<div><small>${E(l.date)} · ${E(dept(l.deptId))}</small><br>${E(l.note)}</div>`).join('')}</div>`}
-const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-function twice(b){if(b.dataset.ok)return 1;b.dataset.ok=1;b.textContent='Tap again to confirm'}
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.t){tab=b.dataset.t;edit=null;who=null;render()}
-else if(b.dataset.s)b.classList.toggle('on');
-else if(b.dataset.edit){edit=data.logs.find(l=>l.id===b.dataset.edit);tab='Add';render();scrollTo(0,0)}
-else if(b.id==='del'){if(b.dataset.ok){data.logs=data.logs.filter(l=>l!==edit);edit=null;save();tab='Cases';render()}else{b.dataset.ok=1;b.textContent='Tap again to delete'}}
-else if(b.dataset.who){who=b.dataset.who;report();$('#rep').scrollIntoView()}
-else if(b.id==='ren'){const n=$('#rn').value.trim();if(n){data.staff.find(x=>x.id===who).name=n;save();render()}}
-else if(b.id==='rm'){if(twice(b)){data.staff.find(x=>x.id===who).off=true;who=null;save();render()}}
-else if(b.id==='print')print();
-else if(b.id==='reset'){if(twice(b)){data.logs=[];save();render()}}
-else if(b.id==='csv'){const rows=[['Date','Department','Procedure','Staff'],...inMonth().map(l=>[l.date,dept(l.deptId),l.note,l.staffIds.map(name).join('; ')])];try{await dl.save({filename:`OT_Report_${month||'all'}.csv`,data:'\ufeff'+rows.map(x=>x.map(cell).join(',')).join('\r\n')})}catch(x){$('#msg').textContent='Export not completed'}}
-else if(b.id==='as'){const n=$('#sn').value.trim();if(n){data.staff.push({id:'nurse_'+Date.now(),name:n});save();$('#sn').value='';render();$('#msg').textContent=n+' added'}}
-else if(b.id==='exp'){try{await dl.save({filename:`OT_Backup_${today()}.json`,data:JSON.stringify({...data,exportedAt:new Date().toISOString()},null,1)})}catch(x){$('#msg').textContent='Export not completed'}}});
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements,ids=[...document.querySelectorAll('[data-s].on')].map(b=>b.dataset.s);
-if(!ids.length){$('#msg').textContent='Pick at least one staff member';return}
-const x={id:edit?edit.id:'log_'+Date.now(),date:f.date.value,monthKey:f.date.value.slice(0,7),deptId:f.dept.value,staffIds:ids,note:f.note.value.trim()};
-if(edit)data.logs[data.logs.indexOf(edit)]=x;else data.logs.unshift(x);edit=null;const ok=save();render();if(ok)$('#msg').textContent='Case saved'});
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}});
-document.addEventListener('change',async e=>{const t=e.target;if(t.id==='month'){month=t.value;render()}
-if(t.id==='imp'&&t.files[0]){try{const d=JSON.parse(await t.files[0].text());if(d.app!=='OT_Case_Log'||!Array.isArray(d.logs)||!Array.isArray(d.staff))throw 0;data=d;save();month='';render();$('#msg').textContent=d.logs.length+' cases restored'}catch(x){$('#msg').textContent='Not a valid OT backup file'}}});
-render();
-if(!data.staff.length){tab='Data';render()}
+const D={ophthal:'Ophthalmology',ent:'ENT',omfs:'OMFS / Dental',ortho:'Orthopaedic',obg:'OBG',gensurg:'General Surgery',minor:'Minor Cases'},K='otlog1';
+let S=JSON.parse(seed.textContent);try{const v=localStorage.getItem(K);if(v)S=JSON.parse(v)}catch(e){}
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const today=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const blank=()=>({date:today(),deptId:'',staffIds:[],note:''});
+let tab='Log',F=blank(),Q={t:'',date:'',dept:'',staff:''},month=today().slice(0,7),armed='',dl=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){say('Could not save on this device. Download a backup.');return false}}
+function say(t){$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',3000)}
+const names=l=>l.staffIds.map(i=>(S.staff.find(s=>s.id===i)||{name:'?'}).name).join(', ');
+const sorted=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date)||y.id.localeCompare(x.id));
+const item=l=>`<div class="card"><b>${esc(l.note||'No procedure noted')}</b><div class="mute">${esc(D[l.deptId]||l.deptId)}, ${esc(l.date)}</div><div>${esc(names(l))}</div><div class="row"><button data-a="edit" data-v="${esc(l.id)}">Edit</button><button data-a="del" data-v="${esc(l.id)}">${armed===l.id?'Tap again to delete':'Delete'}</button></div></div>`;
+const opts=(o,v,all)=>`<option value="">${all}</option>`+o.map(([k,n])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
+const chip=(a,v,n,on)=>`<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}">${esc(n)}</button>`;
+function results(){const t=Q.t.toLowerCase(),r=sorted(S.logs).filter(l=>(!Q.date||l.date===Q.date)&&(!Q.dept||l.deptId===Q.dept)&&(!Q.staff||l.staffIds.includes(Q.staff))&&(!t||(l.note||'').toLowerCase().includes(t)));
+$('res').innerHTML=`<p class="mute">${r.length} case${r.length===1?'':'s'}${r.length>50?', showing the latest 50':''}</p>`+r.slice(0,50).map(item).join('')}
+const bars=(rows,total)=>rows.sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="row" style="justify-content:space-between"><span>${esc(n)}</span><b>${c}</b></div><div class="bar" style="width:${c/total*100}%"></div>`).join('')||'<p>No cases this month. Pick another month or log a case.</p>';
+function draw(){const m=$('m');let h='';
+if(tab==='Log'){h=`<h2>${F.id?'Edit case':'Log a case'}</h2><div class="card"><label for="d">Procedure date</label><input id="d" type="date" data-f="date" value="${esc(F.date)}"><label>Department</label><div class="chips">${Object.entries(D).map(([k,n])=>chip('dept',k,n,F.deptId===k)).join('')}</div><label>Assisting nurses</label><div class="chips">${S.staff.map(s=>chip('staff',s.id,s.name,F.staffIds.includes(s.id))).join('')}</div><label for="p">Procedure or notes (optional)</label><input id="p" data-f="note" value="${esc(F.note)}"><p class="row"><button class="pri" data-a="save">Save case</button>${F.id?'<button data-a="cancel">Cancel</button>':''}</p></div><h2>Recent cases</h2>`+sorted(S.logs).slice(0,5).map(item).join('')}
+if(tab==='Search'){h=`<h2>Search cases</h2><input data-q="t" placeholder="Case or procedure name" aria-label="Case or procedure name" value="${esc(Q.t)}"><label for="qd">Date</label><input id="qd" type="date" data-q="date" value="${esc(Q.date)}"><p class="row"><select data-q="dept" aria-label="Department">${opts(Object.entries(D),Q.dept,'All departments')}</select><select data-q="staff" aria-label="Staff">${opts(S.staff.map(s=>[s.id,s.name]),Q.staff,'All staff')}</select></p><button data-a="clear">Clear search</button><div id="res"></div>`}
+if(tab==='Summary'){const L=S.logs.filter(l=>l.date.startsWith(month));h=`<h2>Monthly summary</h2><input type="month" data-m value="${month}" aria-label="Month"><p><span class="big">${L.length}</span> cases</p><h2>By department</h2><div class="card">${bars(Object.entries(D).map(([k,n])=>[n,L.filter(l=>l.deptId===k).length]).filter(x=>x[1]),L.length)}</div><h2>By staff</h2><div class="card">${bars(S.staff.map(s=>[s.name,L.filter(l=>l.staffIds.includes(s.id)).length]).filter(x=>x[1]),L.length)}</div>${dl?'<button class="pri" data-a="csv">Download month as CSV</button>':''}`}
+if(tab==='Manage'){h=`<h2>Add a staff member</h2><div class="row"><input id="nn" aria-label="Staff name" placeholder="Name"><button class="pri" data-a="add">Add staff</button></div><p class="mute">${S.staff.length} staff: ${esc(S.staff.map(s=>s.name).join(', '))}</p><h2>Backup</h2><p class="mute">Entries are saved only in this browser on this device. Download a backup regularly.</p>${dl?'<button class="pri" data-a="backup">Download backup</button>':''}<label for="rf">Restore a backup file (replaces the cases here)</label><input id="rf" type="file" accept=".json">`}
+m.innerHTML=h;if(tab==='Search')results();
+$('n').innerHTML=['Log','Search','Summary','Manage'].map(t=>`<button data-a="tab" data-v="${t}" ${t===tab?'aria-current="page"':''}>${t}</button>`).join('')}
+const file=(filename,data)=>dl.save({filename,data}).catch(()=>say('Download did not complete.'));
+const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;if(a!=='del')armed='';
+if(a==='tab'){tab=v;scrollTo(0,0)}
+if(a==='dept')F.deptId=v;
+if(a==='staff')F.staffIds=F.staffIds.includes(v)?F.staffIds.filter(x=>x!==v):[...F.staffIds,v];
+if(a==='save'){if(!F.date||!F.deptId||!F.staffIds.length)return say('Choose a date, department and at least one nurse.');const l={...F,id:F.id||'log_'+Date.now(),monthKey:F.date.slice(0,7)};S.logs=[l,...S.logs.filter(x=>x.id!==l.id)];if(save())say('Case saved');F={...blank(),date:F.date}}
+if(a==='cancel')F=blank();
+if(a==='edit'){F=structuredClone(S.logs.find(l=>l.id===v));tab='Log';scrollTo(0,0)}
+if(a==='del'){if(armed!==v)armed=v;else{S.logs=S.logs.filter(l=>l.id!==v);armed='';if(F.id===v)F=blank();if(save())say('Case deleted')}}
+if(a==='clear')Q={t:'',date:'',dept:'',staff:''};
+if(a==='add'){const n=$('nn').value.trim();if(!n)return say('Type a name first.');S.staff.push({id:'nurse_'+Date.now(),name:n});if(save())say('Staff added')}
+if(a==='csv')return file(`OT_${month}.csv`,[['Date','Department','Staff','Procedure'],...sorted(S.logs).filter(l=>l.date.startsWith(month)).map(l=>[l.date,D[l.deptId],names(l),l.note||''])].map(r=>r.map(cell).join(',')).join('\n'));
+if(a==='backup')return file(`OT_Backup_${today()}.json`,JSON.stringify({...S,app:'OT_Case_Log',exportedAt:new Date().toISOString()},null,1));
+draw()});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.f)F[d.f]=e.target.value;if(d.q){Q[d.q]=e.target.value;results()}});
+document.addEventListener('change',async e=>{if('m'in e.target.dataset&&e.target.value){month=e.target.value;draw()}
+if(e.target.id==='rf'&&e.target.files[0]){try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.staff)||!Array.isArray(j.logs)||!j.logs.every(l=>l.id&&l.date&&Array.isArray(l.staffIds)))throw 0;S=j;F=blank();if(save())say(`Restored ${j.logs.length} cases`);draw()}catch(x){say('That is not an OT Case Log backup file.')}}});
+draw();dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
